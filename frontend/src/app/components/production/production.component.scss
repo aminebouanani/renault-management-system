@@ -1,0 +1,134 @@
+// src/app/components/production/production.component.scss
+
+.production-page {
+  // .page-title styles are global
+
+  .controls-panel,
+  .scan-input-panel,
+  .completion-actions {
+    // .card styles are global
+    margin-bottom: var(--app-spacer-6); // Increased spacing
+
+    .card-header h3 {
+      font-family: var(--app-font-family-headings);
+      font-weight: 700;
+      color: var(--app-primary-color);
+      font-size: 1.45rem;
+      i.bi {
+        vertical-align: -0.1em;
+        margin-right: var(--app-spacer-2);
+        opacity: 0.7;
+      }
+    }
+  }
+
+  .action-group {
+    margin-bottom: var(--app-spacer-4);
+    padding-bottom: var(--app-spacer-4);
+    border-bottom: 1px solid var(--app-border-color);
+
+    &:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    h4 {
+      font-family: var(--app-font-family-base);
+      font-weight: 600;
+      color: var(--app-secondary-color);
+      font-size: 1.1rem;
+      margin-bottom: var(--app-spacer-3);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .form-select, .form-control { // Target by Bootstrap classes
+      margin-right: var(--app-spacer-2);
+      margin-bottom: var(--app-spacer-2); // For stacking on mobile
+    }
+    .btn { // Buttons within action groups
+      margin-right: var(--app-spacer-2);
+      margin-bottom: var(--app-spacer-2);
+      // Global .btn styles apply
+    }
+  }
+
+  .resume-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--app-spacer-2); // Use gap for spacing
+    .btn { margin: 0 !important; } // Override margin if gap is used
+  }
+
+  .highlight-snv {
+    font-weight: 700;
+    color: var(--app-accent-color);
+    // background-color: var(--app-accent-light); // Or using rgba with --app-accent-rgb
+    background-color: rgba(var(--app-accent-rgb, 245, 166, 35), 0.1);
+    padding: 0.2em 0.5em;
+    border-radius: var(--app-border-radius-sm);
+    font-size: 0.95em; // Match scan input panel header text a bit better
+    display: inline-block;
+  }
+
+  .scan-input-panel {
+    .scan-option-section {
+      padding: var(--app-spacer-4) 0; // More padding
+      border-bottom: 1px dashed var(--app-border-color-lightened); // <<<<< CORRECTED
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--app-spacer-3); // Increased gap
+
+      &:last-child {
+        border-bottom: none;
+        padding-bottom: var(--app-spacer-1);
+      }
+      // Ensure buttons and inputs use Bootstrap classes like .btn, .form-control
+      // label.btn { margin-bottom: 0; }
+      // input[type="text"].form-control { flex-grow: 1; }
+    }
+  }
+
+  .scanner-wrapper {
+    border: 1px solid var(--app-border-color);
+    padding: var(--app-spacer-4); // More padding
+    margin-top: var(--app-spacer-3);
+    background-color: var(--app-card-bg); // White background for scanner area
+    border-radius: var(--app-border-radius);
+    box-shadow: var(--app-box-shadow-sm);
+
+    ngx-scanner-qrcode {
+      display: block;
+      border-radius: var(--app-border-radius-sm);
+      overflow: hidden;
+    }
+    p.message-area { // Message inside scanner
+      font-size: 0.9rem;
+      margin-top: var(--app-spacer-2);
+      text-align: center;
+      color: var(--app-secondary-color);
+    }
+  }
+
+  // .global-message uses global .alert styles from styles.scss
+
+  .completion-actions {
+    .completed-text {
+      font-size: 1.4rem; // Larger text
+      font-weight: 500;
+      color: var(--app-success-color);
+      margin-bottom: var(--app-spacer-5);
+      i.bi {
+        color: var(--app-success-color) !important;
+        font-size: 1.7em !important; // Larger icon
+        vertical-align: -0.2em; // Better alignment
+      }
+    }
+    .btn-primary { // Start new production button
+        font-size: 1.15rem;
+        padding: var(--app-spacer-3) var(--app-spacer-5); // Generous padding
+    }
+  }
+}

@@ -1,0 +1,64 @@
+<div class="history-container card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h2 class="page-title mb-0"><i class="bi bi-list-ul me-2"></i>Production History</h2>
+    <button class="btn btn-sm btn-outline-primary"
+            (click)="exportToPDF()"
+            [disabled]="isLoading || productionHistory.length === 0"
+            *ngIf="!isLoading && !errorMessage">
+      <i class="bi bi-file-earmark-pdf-fill me-1"></i> Export to PDF
+    </button>
+  </div>
+  <div class="card-body">
+    <div *ngIf="isLoading" class="app-loading-indicator"> <!-- Using global loader style -->
+      <div class="app-spinner"></div>
+      <p>Loading history...</p>
+    </div>
+
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMessage }}
+    </div>
+
+    <div *ngIf="!isLoading && !errorMessage && productionHistory.length === 0" class="alert alert-info text-center py-4">
+      <i class="bi bi-journal-x fs-2 d-block mb-2"></i>
+      No production history found.
+    </div>
+
+    <div *ngIf="!isLoading && !errorMessage && productionHistory.length > 0" class="table-responsive">
+      <table class="table table-striped table-hover align-middle"> <!-- Added align-middle -->
+        <thead>
+          <tr>
+            <th><i class="bi bi-hash me-1"></i>SNV</th>
+            <th><i class="bi bi-tag-fill me-1"></i>Car Type</th>
+            <th><i class="bi bi-check-circle-dotted me-1"></i>Status</th> <!-- Dotted for status -->
+            <th><i class="bi bi-calendar-plus-fill me-1"></i>Created</th>
+            <th><i class="bi bi-calendar-check-fill me-1"></i>Completed</th>
+            <th><i class="bi bi-boxes me-1"></i>Scanned Parts(SNP)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of productionHistory">
+            <td><strong>{{ item.snv }}</strong></td>
+            <td>{{ item.type_voiture }}</td>
+            <td>
+              <span class="badge"
+                    [class.bg-success]="item.status === 'completee'"
+                    [class.bg-warning]="item.status === 'interrompue'"
+                    [class.bg-primary]="item.status === 'en_cours'"> <!-- Changed en_cours to primary -->
+                {{ item.status | titlecase }}
+              </span>
+            </td>
+            <td>{{ item.date_creation_snv | date:'MMM d, y, HH:mm' }}</td> <!-- Different date format -->
+            <td>{{ item.date_completion_snv ? (item.date_completion_snv | date:'MMM d, y, HH:mm') : 'N/A' }}</td>
+            <td>
+                <ul class="list-unstyled mb-0 snp-list">
+                  <li><strong>P1:</strong> <span class="displayed-snp-value" [title]="item.snp_1 || ''">{{ item.snp_1 || '-' }}</span></li>
+                  <li><strong>P2:</strong> <span class="displayed-snp-value" [title]="item.snp_2 || ''">{{ item.snp_2 || '-' }}</span></li>
+                  <li><strong>P3:</strong> <span class="displayed-snp-value" [title]="item.snp_3 || ''">{{ item.snp_3 || '-' }}</span></li>
+                </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,83 @@
+<div *ngIf="currentVehicle" class="qr-scanner-card card">
+  <div class="card-header">
+    <h3>
+      <i class="bi bi-card-checklist me-2"></i>Details for: {{ currentVehicle.snv }}
+      <span class="vehicle-type-chip">({{ currentVehicle.type_voiture }})</span>
+    </h3>
+  </div>
+  <div class="card-body">
+    <div class="vehicle-info">
+      <p><strong>Status:</strong> <span class="status-badge badge"
+        [class.bg-success]="currentVehicle.status === 'completee'"
+        [class.bg-warning]="currentVehicle.status === 'interrompue'"
+        [class.bg-primary]="currentVehicle.status === 'en_cours'"> <!-- Changed en_cours to primary for better contrast -->
+          <i *ngIf="currentVehicle.status === 'completee'" class="bi bi-check-circle-fill me-1"></i>
+          <i *ngIf="currentVehicle.status === 'interrompue'" class="bi bi-pause-circle-fill me-1"></i>
+          <i *ngIf="currentVehicle.status === 'en_cours'" class="bi bi-arrow-repeat me-1"></i> <!-- Changed icon -->
+        {{ currentVehicle.status | titlecase }}</span></p>
+      <p><strong>Created:</strong> {{ currentVehicle.date_creation_snv | date:'dd/MM/yyyy HH:mm' }}</p> <!-- Shortened time -->
+      <p *ngIf="currentVehicle.date_completion_snv"><strong>Completed:</strong> {{ currentVehicle.date_completion_snv | date:'dd/MM/yyyy HH:mm' }}</p> <!-- Shortened time -->
+    </div>
+
+    <div class="progress-bar-container" *ngIf="!isProductionComplete && currentVehicle.status !== 'interrompue'">
+      <div class="progress" role="progressbar" [attr.aria-valuenow]="(getScannedCount() / 3) * 100" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar progress-bar-striped progress-bar-animated"
+             [class.bg-success]="getScannedCount() === 3"
+             [class.bg-accent]="getScannedCount() > 0 && getScannedCount() < 3"
+             [class.bg-secondary]="getScannedCount() === 0"
+             [style.width.%]="(getScannedCount() / 3) * 100">
+          {{ getScannedCount() }} / 3 Parts
+        </div>
+      </div>
+    </div>
+
+    <div class="parts-display">
+      <h5 class="parts-display-title">Scanned Parts</h5>
+      <div *ngFor="let partObj of partsDisplay; let i = index"
+           class="part-slot"
+           [class.filled]="partObj.value"
+           [class.next-to-scan]="isProductionActive && !partObj.value && (i === 0 || (partsDisplay[i-1].value && !partsDisplay[i].value))"> <!-- Added optional chaining -->
+        <div class="part-info">
+          <span class="part-icon">
+            <i *ngIf="partObj.value" class="bi bi-check-circle-fill text-success"></i>
+            <!-- Corrected icon logic -->
+            <i *ngIf="!partObj.value && isProductionActive && (i === 0 || (partsDisplay[i-1].value && !partsDisplay[i].value))" class="bi bi-arrow-right-circle-fill text-primary"></i> <!-- REMOVED ?. -->
+            <i *ngIf="!partObj.value && !(isProductionActive && (i === 0 || (partsDisplay[i-1].value && !partsDisplay[i].value)))" class="bi bi-circle text-muted"></i> <!-- REMOVED ?. -->
+          </span>
+          Part {{ i + 1 }}
+          <span class="part-detail displayed-snp-value" [title]="partObj.value || 'Pending Scan'">
+              {{ partObj.value || 'Pending Scan' }}
+          </span>
+        </div>
+        <button *ngIf="partObj.value && (currentVehicle?.status === 'en_cours' || currentVehicle?.status === 'interrompue')"
+                (click)="onDeletePiece(partObj.slotId)"
+                class="btn btn-sm btn-outline-danger delete-part-btn ms-2"
+                title="Delete this part">
+          <i class="bi bi-trash3-fill"></i>
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="isMessageVisible" class="message-area alert mt-3"
+         [ngClass]="{'alert-success': scanMessageType === 'success', 'alert-danger': scanMessageType === 'error', 'alert-info': scanMessageType === 'info'}"
+         [class.show]="isMessageVisible">
+      <i *ngIf="scanMessageType === 'success'" class="bi bi-check-circle-fill me-2"></i>
+      <i *ngIf="scanMessageType === 'error'" class="bi bi-exclamation-triangle-fill me-2"></i>
+      <i *ngIf="scanMessageType === 'info'" class="bi bi-info-circle-fill me-2"></i>
+      {{ scanMessage }}
+    </div>
+
+    <div class="actions" *ngIf="isProductionActive">
+      <button class="btn btn-danger" (click)="onInterrupt()">
+        <i class="bi bi-stop-circle-fill me-1"></i>Interrupt Production
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<div *ngIf="!currentVehicle" class="no-vehicle-placeholder card">
+  <div class="card-body">
+    <p><i class="bi bi-moon-stars-fill me-2 fs-3 align-middle text-secondary"></i>No production selected. Please start or resume one above.</p>
+  </div>
+</div>

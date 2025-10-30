@@ -1,0 +1,85 @@
+// src/app/components/login/login.component.scss (and register.component.scss)
+
+.auth-form-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 120px); // Account for potential padding/margins
+  padding: var(--app-spacer-5) var(--app-spacer-3); // Use spacer map
+  // background: linear-gradient(135deg, rgba(var(--app-primary-rgb), 0.02) 0%, rgba(var(--app-accent-rgb), 0.02) 100%);
+  background-color: var(--app-body-bg); // Keep it simple like the body
+}
+
+.auth-form-card {
+  width: 100%;
+  max-width: 420px; // Slightly narrower
+  background-color: var(--app-card-bg);
+  border-radius: var(--app-border-radius-lg); // More pronounced rounding
+  box-shadow: var(--app-box-shadow-xl); // Significant shadow to make it "pop"
+  overflow: hidden; // Ensure child elements respect border-radius
+
+  .card-header {
+    text-align: center;
+    padding: var(--app-spacer-5) var(--app-spacer-4) var(--app-spacer-3);
+    border-bottom: 1px solid var(--app-border-color);
+    background-color: var(--app-light-color); // Light header background
+
+    h2 {
+      font-family: var(--app-font-family-headings);
+      color: var(--app-headings-color);
+      font-size: var(--bs-h3-font-size); // Use Bootstrap's heading size var
+      margin-bottom: var(--app-spacer-1);
+    }
+    p {
+      color: var(--app-secondary-color);
+      font-size: var(--bs-font-size-base);
+      margin-bottom: 0;
+    }
+  }
+
+  .card-body {
+    padding: var(--app-spacer-5) var(--app-spacer-5) var(--app-spacer-6);
+  }
+
+  .form-label {
+    // Global style from styles.scss should cover this well
+    margin-bottom: var(--app-spacer-2);
+  }
+
+  .form-control {
+    // Global style from styles.scss should cover this
+    padding: var(--app-spacer-3) var(--app-spacer-3); // Consistent padding
+    // height: auto;
+    // font-size: var(--bs-font-size-base);
+  }
+
+  .btn-primary {
+    width: 100%;
+    font-size: 1.05rem;
+    font-weight: 600;
+    padding: var(--app-spacer-3) var(--app-spacer-4);
+    margin-top: var(--app-spacer-4);
+    text-transform: uppercase;
+    letter-spacing: 0.75px; // More pronounced spacing
+    // box-shadow: none; // Or a very subtle one for primary action
+    // &:hover { box-shadow: var(--app-box-shadow-sm); }
+  }
+
+  .extra-links {
+    text-align: center;
+    margin-top: var(--app-spacer-5);
+    font-size: var(--bs-font-size-sm);
+
+    a {
+      font-weight: 600;
+      color: var(--app-primary);
+      text-decoration: none;
+      &:hover {
+        color: var(--app-accent);
+        text-decoration: underline;
+      }
+    }
+  }
+  // Alert styles are global
+}

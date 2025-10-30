@@ -1,0 +1,31 @@
+# --- SECRETS ---
+# Ignore all .env files in any directory
+.env
+*.env
+
+# --- DEPENDENCIES ---
+# Ignore node_modules folders in any directory
+node_modules/
+
+# --- BUILD ARTIFACTS ---
+# Ignore Angular build output
+/frontend/dist/
+/frontend/tmp/
+
+# Ignore Angular cache
+/frontend/.angular/cache
+
+# --- IDE & OS FILES ---
+# Ignore VSCode and other IDE settings
+.vscode/
+.idea/
+
+# macOS specific
+.DS_Store
+
+# --- LOGS ---
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

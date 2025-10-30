@@ -1,0 +1,76 @@
+// src/app/components/history/history.component.scss
+
+.history-container {
+  // .page-title used on <h2> in HTML
+  // .card global styles apply
+
+  .table-responsive {
+    // Consider adding a max-height and overflow-y: auto if history can be very long
+    // max-height: 70vh;
+    // overflow-y: auto;
+    border: 1px solid var(--app-border-color); // Add border around table
+    border-radius: var(--app-border-radius); // Consistent rounding
+    box-shadow: var(--app-box-shadow-sm); // Subtle shadow
+  }
+  .table {
+    // th, td global styles from styles.scss apply
+    margin-bottom: 0; // Remove Bootstrap's default table margin if wrapped
+    thead th {
+        background-color: var(--app-light-color); // Light header for table
+        position: sticky; // Make table headers sticky
+        top: 0;           // When table itself scrolls (if max-height is set)
+        z-index: 10;      // Above table content
+    }
+    tbody tr {
+      &:last-child td {
+        border-bottom: none;
+      }
+    }
+    .badge {
+      font-size: 0.825em; // Slightly adjusted
+      font-weight: 600;
+      padding: 0.5em 0.85em;
+      min-width: 120px;
+      text-align: center;
+      display: inline-block;
+      border-radius: var(--app-border-radius); // Match global radius
+      letter-spacing: 0.3px;
+
+      // Colors with good contrast (ensure these are defined in :root or $vars)
+      &.bg-primary { background-color: var(--app-primary) !important; color: var(--bs-white) !important; }
+      &.bg-success { background-color: var(--app-success) !important; color: var(--bs-white) !important; }
+      &.bg-warning { background-color: var(--app-warning) !important; color: var(--app-dark-color) !important; }
+      // Add more if you have other statuses
+    }
+    .snp-list {
+      font-size: 0.875em; // Slightly larger
+      padding-left: 0;
+      list-style-type: none;
+      margin-bottom: 0;
+      li {
+        padding: 0.1rem 0;
+        color: var(--app-secondary-color);
+        strong {
+          color: var(--app-body-color); // Use body color for P1, P2 labels
+          font-weight: 600;
+          margin-right: var(--app-spacer-1);
+        }
+        span.displayed-snp-value { // Targeting the span with the SNP value
+            display: inline-block;
+            max-width: 150px; // <<< ADJUST THIS MAX-WIDTH AS NEEDED for table cell width
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            vertical-align: bottom; // Adjust as needed for alignment within table cell
+            }
+      }
+    }
+  }
+  .alert-info { // For "No history found"
+    i.bi {
+        color: var(--app-info-color); // Use info color for the icon
+        opacity: 0.6; // Make it a bit more subtle
+    }
+    font-weight: 500; // Make text slightly bolder
+  }
+}

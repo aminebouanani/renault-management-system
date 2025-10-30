@@ -1,0 +1,105 @@
+<div class="container production-page">
+  <header class="page-header">
+    <h1 class="page-title"><i class="bi bi-graph-up-arrow me-2"></i>Production Dashboard</h1>
+  </header>
+
+  <div class="controls-panel card">
+    <div class="card-header">
+      <h3><i class="bi bi-play-circle-fill me-2"></i>Production Actions</h3>
+    </div>
+    <div class="card-body">
+      <div class="action-group start-production">
+        <h4>New Production</h4>
+        <select [(ngModel)]="selectedCarType" class="form-select form-select-sm d-inline-block w-auto" [disabled]="!canStartOrResumeNewProduction">
+          <option *ngFor="let type of carTypes" [value]="type">{{ type }}</option>
+        </select>
+        <button class="btn btn-primary btn-sm" (click)="onStartProduction()" [disabled]="!canStartOrResumeNewProduction"> <!-- Added btn-sm -->
+          <span *ngIf="isStartingProduction" class="button-spinner"></span>
+          <i *ngIf="!isStartingProduction" class="bi bi-rocket-launch-fill me-1"></i>
+          {{ isStartingProduction ? 'Starting...' : 'Start' }}
+        </button>
+      </div>
+
+      <div class="action-group resume-production">
+        <h4>Resume Interrupted Production</h4>
+        <div class="resume-buttons">
+          <button *ngFor="let type of carTypes" class="btn btn-warning btn-sm" (click)="onResumeProduction(type)" [disabled]="!canStartOrResumeNewProduction"> <!-- Added btn-sm -->
+            <span *ngIf="isResumingProduction[type]" class="button-spinner"></span>
+            <i *ngIf="!isResumingProduction[type]" class="bi bi-play-fill me-1"></i>
+            {{ isResumingProduction[type] ? 'Resuming...' : 'Resume ' + type }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="isWorkflowMessageVisible" class="global-message alert"
+       [ngClass]="{'alert-success': workflowMessageType === 'success', 'alert-danger': workflowMessageType === 'error', 'alert-info': workflowMessageType === 'info'}"
+       [class.show]="isWorkflowMessageVisible"
+       (click)="hideWorkflowMessage()">
+    <i *ngIf="workflowMessageType === 'success'" class="bi bi-check-circle-fill me-2"></i>
+    <i *ngIf="workflowMessageType === 'error'" class="bi bi-exclamation-triangle-fill me-2"></i>
+    <i *ngIf="workflowMessageType === 'info'" class="bi bi-info-circle-fill me-2"></i>
+    {{ workflowMessage }}
+  </div>
+
+  <div *ngIf="currentVehicle && currentVehicle.status === 'en_cours' && qrScannerDisplay?.isProductionCompletable" class="scan-input-panel card">
+    <div class="card-header">
+      <h3><i class="bi bi-qr-code-scan me-2"></i>Scan Part for <span class="highlight-snv">{{ currentVehicle.snv }}</span></h3>
+    </div>
+    <div class="card-body">
+      <div class="scan-option-section camera-scan-section">
+        <button class="btn btn-info btn-sm" (click)="toggleCameraScannerView()" [disabled]="isAnyLoadingStateActive && !(qrScannerCamera && qrScannerCamera.isLoading)"> <!-- Added btn-sm -->
+          <span *ngIf="showCameraScanner && qrScannerCamera && qrScannerCamera.isLoading" class="button-spinner"></span>
+          <i *ngIf="!showCameraScanner || (showCameraScanner && qrScannerCamera && !qrScannerCamera.isStart)" class="bi bi-camera-video-fill me-1"></i>
+          <i *ngIf="showCameraScanner && qrScannerCamera && qrScannerCamera.isStart" class="bi bi-camera-video-off-fill me-1"></i>
+          {{ showCameraScanner ? (qrScannerCamera && qrScannerCamera.isStart ? 'Stop Camera' : 'Start Camera') : 'Open Camera Scan' }}
+        </button>
+        <div *ngIf="showCameraScanner" class="scanner-wrapper">
+          <ngx-scanner-qrcode #actionScanner [config]="scannerConfig" (error)="handleCameraError($event)"></ngx-scanner-qrcode>
+          <p *ngIf="qrScannerCamera && qrScannerCamera.isLoading" class="message-area info show small-text"><span class="button-spinner"></span>Loading camera...</p>
+        </div>
+      </div>
+
+      <div class="scan-option-section file-scan-section">
+        <label for="qrFile" class="btn btn-outline-secondary btn-sm" [class.disabled]="isAnyLoadingStateActive && !isCameraOrFileScanInProgress"> <!-- Added btn-sm -->
+          <span *ngIf="isCameraOrFileScanInProgress" class="button-spinner"></span>
+          <i *ngIf="!isCameraOrFileScanInProgress" class="bi bi-file-earmark-image me-1"></i>
+          Scan from File
+        </label>
+        <input type="file" id="qrFile" (change)="onQrCodeFileSelected($event)" accept="image/png, image/jpeg, image/gif" style="display: none;" [disabled]="isAnyLoadingStateActive && !isCameraOrFileScanInProgress">
+      </div>
+
+      <div class="scan-option-section manual-input-validation-section">
+        <input type="text" id="qrCodeInputForScan" class="form-control form-control-sm"
+               [(ngModel)]="qrCodeInputForScan"
+               placeholder="QR Data (scanned or entered)"
+               [disabled]="isAnyLoadingStateActive">
+        <button class="btn btn-accent btn-sm" (click)="onValidateScannedOrEnteredPiece()" [disabled]="!canValidatePiece"> <!-- Changed to btn-accent, Added btn-sm -->
+          <span *ngIf="isProcessingScanAction" class="button-spinner"></span>
+          <i *ngIf="!isProcessingScanAction" class="bi bi-check-lg me-1"></i>
+          {{ isProcessingScanAction ? 'Validating...' : 'Validate Part' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <app-qr-scanner
+    [currentVehicle]="currentVehicle"
+    (productionInterrupted)="handleProductionInterrupted($event)"
+    (vehicleDisplayCompleted)="handleVehicleDisplayCompleted($event)"
+    (deletePieceRequested)="handleDeletePieceRequested($event)">
+  </app-qr-scanner>
+
+  <div *ngIf="currentVehicle && currentVehicle.status === 'completee'" class="completion-actions card">
+    <div class="card-body text-center">
+        <p class="completed-text">
+          <i class="bi bi-patch-check-fill me-2" style="color: var(--bs-success); font-size: 1.5em; vertical-align: middle;"></i>
+          Production for <strong>{{ currentVehicle.snv }}</strong> is complete!
+        </p>
+        <button class="btn btn-primary" (click)="clearCurrentProductionAndPrepareNew()"> <!-- Removed btn-lg for consistency -->
+            <i class="bi bi-plus-circle-fill me-1"></i>Start New Production
+        </button>
+    </div>
+  </div>
+</div>

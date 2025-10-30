@@ -1,0 +1,44 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark"> <!-- Removed mb-4, manage spacing with app-content-container -->
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="/">
+      <i class="bi bi-car-front-fill me-2"></i>Trace Control
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <ng-container *ngIf="isAuthenticated$ | async; else loggedOutLinks">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/production" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+              <i class="bi bi-tools me-1"></i>Production
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/history" routerLinkActive="active">
+              <i class="bi bi-clock-history me-1"></i>History
+            </a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownUser" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-person-circle me-1"></i>{{ (currentUser$ | async)?.name || 'User' }}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownUser">
+              <li><a class="dropdown-item" routerLink="/profile"><i class="bi bi-person-fill-gear me-2"></i>Profile</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button class="dropdown-item" (click)="logout()"><i class="bi bi-box-arrow-right me-2"></i>Logout</button></li>
+            </ul>
+          </li>
+        </ng-container>
+        <ng-template #loggedOutLinks>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/login" routerLinkActive="active"><i class="bi bi-box-arrow-in-right me-1"></i>Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/register" routerLinkActive="active"><i class="bi bi-person-plus-fill me-1"></i>Register</a>
+          </li>
+        </ng-template>
+      </ul>
+    </div>
+  </div>
+</nav>

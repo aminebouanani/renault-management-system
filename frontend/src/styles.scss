@@ -1,0 +1,441 @@
+// src/styles.scss
+
+// --- 0. SASS MODULES & CONFIGURATION ---
+@use "sass:color"; // For new color functions
+@use "sass:map";   // For map functions if needed later
+
+// --- 1. TYPOGRAPHY ---
+// Fonts (Ensure these are linked in index.html)
+$font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$font-family-serif: 'Lora', Georgia, Cambria, "Times New Roman", Times, serif;
+$font-family-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+$font-family-base: $font-family-sans;
+$headings-font-family: $font-family-serif; // Or $font-family-sans for a more modern UI feel
+
+// Base Font Size & Line Height
+$font-size-root: null; // Use browser default
+$font-size-base: 1rem; // Typically 16px
+$font-size-sm: $font-size-base * .875;
+$font-size-lg: $font-size-base * 1.125;
+
+$line-height-base: 1.7; // Increased for readability
+$line-height-sm: 1.3;
+$line-height-lg: 1.8;
+
+// Headings
+$headings-font-weight: 700;
+$headings-line-height: 1.3;
+$headings-margin-bottom: $font-size-base * 1.25; // Consistent heading spacing
+$headings-color: #1D2939; // Darker, slightly desaturated blue for headings
+
+$h1-font-size: $font-size-base * 2.75;
+$h2-font-size: $font-size-base * 2.25;
+$h3-font-size: $font-size-base * 1.85;
+$h4-font-size: $font-size-base * 1.5;
+$h5-font-size: $font-size-base * 1.2;
+$h6-font-size: $font-size-base;
+
+// --- 2. COLORS ---
+// Primary Palette (Sophisticated, Trustworthy)
+$primary: #0D3D6F;      // Deep, rich blue (main brand color)
+$primary-light: color.adjust($primary, $lightness: 15%);
+$primary-dark: color.adjust($primary, $lightness: -10%);
+
+// Secondary Palette (Neutral, Supportive)
+$secondary: #6C7E8E;    // Muted grey-blue
+$secondary-light: color.adjust($secondary, $lightness: 20%);
+$secondary-dark: color.adjust($secondary, $lightness: -15%);
+
+// Accent Palette (Action-oriented, Highlights)
+$accent: #E89F0A;       // Warm, confident amber/gold
+$accent-light: color.adjust($accent, $lightness: 15%);
+$accent-dark: color.adjust($accent, $lightness: -10%);
+
+// Neutrals / Greyscale
+$white: #fff;
+$gray-100: #F8F9FA; // Lightest grey, often for subtle backgrounds
+$gray-200: #E9ECEF; // Light borders, dividers
+$gray-300: #DEE2E6; // Standard light borders
+$gray-400: #CED4DA; // Input borders
+$gray-500: #ADB5BD; // Muted text, placeholders
+$gray-600: #6C757D; // Secondary text
+$gray-700: #495057; // Body text, icons
+$gray-800: #343A40; // Darker text, subtle dark surfaces
+$gray-900: #212529; // Near black
+$black: #000;
+
+// Functional Colors
+$success: #1A936F; // More refined green
+$info: #3E92CC;    // Calmer blue
+$warning: #F7B801; // Brighter, clearer warning
+$danger: #E63946;  // Strong, modern red
+
+// Body & Text
+$body-bg: #F0F4F8;    // Very light, slightly cool grey background
+$body-color: $gray-700;
+$text-muted: $gray-500;
+$link-color: $primary;
+$link-decoration: none;
+$link-hover-color: $accent;
+$link-hover-decoration: underline;
+
+// --- 3. SPACING & LAYOUT ---
+// Base spacing unit (can be used for margins, paddings)
+$spacer: 1rem; // 16px
+$spacers: (
+  0: 0,
+  1: $spacer * .25,  // 4px
+  2: $spacer * .5,   // 8px
+  3: $spacer,        // 16px
+  4: $spacer * 1.5,  // 24px
+  5: $spacer * 2,    // 32px
+  6: $spacer * 2.5,  // 40px
+  7: $spacer * 3     // 48px
+);
+
+// --- 4. BORDERS & SHADOWS ---
+$border-width: 1px;
+$border-color: $gray-300;
+$border-radius-base: 0.375rem; // 6px - slightly softer than Bootstrap default
+$border-radius-sm: 0.25rem;   // 4px
+$border-radius-lg: 0.625rem;  // 10px
+
+// Layered, subtle shadows for depth
+$box-shadow-xs: 0 1px 2px rgba($black, 0.03);
+$box-shadow-sm: 0 2px 6px rgba($black, 0.04);
+$box-shadow: 0 4px 12px rgba($black, 0.06);
+$box-shadow-lg: 0 10px 30px rgba($black, 0.08);
+$box-shadow-xl: 0 20px 50px rgba($black, 0.1);
+$box-shadow-inset: inset 0 1px 2px rgba($black, .075);
+
+// --- 5. COMPONENTS (Bootstrap Variable Overrides) ---
+// These variables will be used by Bootstrap when imported
+$light: $gray-100;
+$dark: $gray-900;
+
+// Buttons
+$btn-padding-y: $spacer * 0.6;    // ~10px
+$btn-padding-x: $spacer * 1.5;    // ~24px
+$btn-font-family: $font-family-base;
+$btn-font-weight: 600;
+$btn-line-height: $line-height-base;
+$btn-border-radius: $border-radius-base;
+$btn-border-radius-sm: $border-radius-sm;
+$btn-border-radius-lg: $border-radius-lg;
+$btn-box-shadow: $box-shadow-xs;
+$btn-focus-width: .2rem; // Thinner focus ring
+$btn-focus-box-shadow: 0 0 0 $btn-focus-width rgba($primary, .25);
+$btn-transition: all 0.2s ease-in-out, transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1.5); // Added bounce
+
+$btn-link-disabled-color: $gray-400;
+
+// Forms
+$input-padding-y: $btn-padding-y;
+$input-padding-x: $spacer * 0.85;
+$input-font-family: $font-family-base;
+$input-font-size: $font-size-base;
+$input-font-weight: 400;
+$input-line-height: $line-height-base;
+$input-color: $body-color;
+$input-bg: $white;
+$input-disabled-bg: $gray-100;
+$input-border-color: $gray-400;
+$input-border-width: $border-width;
+$input-border-radius: $border-radius-sm;
+$input-box-shadow: $box-shadow-inset;
+$input-focus-bg: $input-bg;
+$input-focus-border-color: $accent;
+$input-focus-color: $input-color;
+$input-focus-width: $btn-focus-width;
+$input-focus-box-shadow: 0 0 0 $input-focus-width rgba($accent, .2);
+$form-label-font-weight: 500;
+$form-label-color: $secondary;
+$form-select-indicator-color: $gray-600;
+
+// Cards
+$card-spacer-y: $spacer * 1.5; // 24px
+$card-spacer-x: $spacer * 1.5;
+$card-border-width: 0; // Borderless cards, rely on shadow
+$card-border-radius: $border-radius-lg;
+$card-box-shadow: $box-shadow;
+$card-cap-bg: transparent;
+$card-cap-padding-y: $spacer * 1.25;
+$card-cap-padding-x: $card-spacer-x;
+$card-header-border-bottom: 1px solid $gray-200; // Thin divider
+$card-bg: $white;
+
+// Navbar
+$navbar-padding-y: $spacer * 0.75;
+$navbar-dark-color: rgba($white, .8);
+$navbar-dark-hover-color: $white;
+$navbar-dark-active-color: $accent;
+$navbar-dark-disabled-color: rgba($white, .3);
+$navbar-dark-toggler-icon-bg: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'><path stroke='#{$navbar-dark-color}' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/></svg>");
+$navbar-dark-toggler-border-color: rgba($white, .1);
+$navbar-brand-font-size: $font-size-lg * 1.2;
+$navbar-brand-font-weight: 700; // Consistent with headings
+$navbar-dropdown-bg: color.adjust($dark, $lightness: 5%); // Calculate the lighter color here
+$dark: #1B2A38;
+
+// Alerts
+$alert-bg-scale: -85%; // Makes alert backgrounds much lighter
+$alert-border-scale: -75%;
+$alert-color-scale: 50%; // Makes text darker for contrast
+$alert-border-width: 0; // Remove default border, we'll use left border
+$alert-border-radius: $border-radius-sm;
+$alert-link-font-weight: 700; // <<<<< CORRECTED (Using literal value for bold)
+$alert-padding-y: $spacer;
+$alert-padding-x: $spacer * 1.25;
+$alert-margin-bottom: $spacer;
+
+// --- 6. EXPOSE SCSS VARIABLES AS CSS CUSTOM PROPERTIES ---
+// (Crucial for component SCSS to access these values)
+:root {
+  // Base Theme
+  --app-font-family-base: #{$font-family-base};
+  --app-font-family-headings: #{$headings-font-family};
+  --app-body-bg: #{$body-bg};
+  --app-body-color: #{$body-color};
+  --app-text-muted: #{$text-muted};
+
+  // Colors
+  --app-primary: #{$primary};
+  --app-primary-light: #{$primary-light};
+  --app-primary-dark: #{$primary-dark};
+  --app-secondary: #{$secondary};
+  --app-accent: #{$accent};
+  --app-accent-light: #{$accent-light};
+  --app-accent-dark: #{$accent-dark};
+  --app-light: #{$light}; // For component backgrounds, etc.
+  --app-dark: #{$dark};   // For component dark text, etc.
+  --app-success: #{$success};
+  --app-info: #{$info};
+  --app-warning: #{$warning};
+  --app-danger: #{$danger};
+  --app-headings-color: #{$headings-color};
+  // In :root in styles.scss
+  --app-primary-rgb: #{red($primary)}, #{green($primary)}, #{blue($primary)};
+  --app-accent-rgb: #{red($accent)}, #{green($accent)}, #{blue($accent)};
+  --app-navbar-dark-text-color: #{$navbar-dark-color}; // (rgba(255,255,255,.85) by default from BS vars)
+  --app-navbar-dark-hover-text-color: #{$navbar-dark-hover-color}; // (#fff by default from BS vars)
+  --app-navbar-dropdown-bg: #{$navbar-dropdown-bg}; // Expose the new calculated color
+
+  // Borders & Radii
+  --app-border-color: #{$border-color};
+  --app-border-radius: #{$border-radius-base};
+  --app-border-radius-sm: #{$border-radius-sm};
+  --app-border-radius-lg: #{$border-radius-lg};
+  --app-border-color-lightened: #{lighten($border-color, 5%)}; // Use SCSS lighten here
+
+  // Shadows
+  --app-box-shadow-xs: #{$box-shadow-xs};
+  --app-box-shadow-sm: #{$box-shadow-sm};
+  --app-box-shadow: #{$box-shadow};
+  --app-box-shadow-lg: #{$box-shadow-lg};
+  --app-box-shadow-xl: #{$box-shadow-xl};
+
+  // Card specific
+  --app-card-bg: #{$card-bg};
+  --app-card-cap-bg: #{$card-cap-bg};
+  --app-card-header-border-color: #{$card-header-border-bottom}; // Renamed for clarity
+
+  // Spacing (example)
+  --app-spacer-1: #{map.get($spacers, 1)};
+  --app-spacer-2: #{map.get($spacers, 2)};
+  --app-spacer-3: #{map.get($spacers, 3)};
+  --app-spacer-4: #{map.get($spacers, 4)};
+  --app-spacer-5: #{map.get($spacers, 5)};
+}
+
+// --- 7. IMPORT BOOTSTRAP ---
+@import "bootstrap/scss/bootstrap";
+
+// --- 8. CUSTOM GLOBAL STYLES (Refined) ---
+html {
+  scroll-behavior: smooth;
+  font-size: 100%; // Respect user's browser settings
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden; // Prevent horizontal scroll issues
+  background-color: var(--app-body-bg); // Use CSS var
+  color: var(--app-body-color);         // Use CSS var
+  font-family: var(--app-font-family-base); // Use CSS var
+  line-height: $line-height-base;
+}
+
+// Global focus style for accessibility
+*:focus-visible {
+  outline: 2px solid var(--app-accent) !important;
+  outline-offset: 3px; // Slightly more offset
+  box-shadow: none !important;
+}
+
+// Page Title Styling
+.page-title {
+  font-family: var(--app-font-family-headings);
+  color: var(--app-headings-color);
+  font-size: $h2-font-size * 1.1; // Slightly larger
+  font-weight: $headings-font-weight;
+  margin-bottom: map.get($spacers, 6); // Use spacer map
+  padding-bottom: map.get($spacers, 2);
+  position: relative;
+  letter-spacing: -0.5px; // Subtle letter spacing for serif headings
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 80px;
+    height: 4px;
+    background-color: var(--app-accent);
+    border-radius: 2px;
+  }
+}
+
+// Main content structure
+.main-content-wrapper { // Applied in app.component.html
+  max-width: 1400px; // Wider for "elite" feel
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 map.get($spacers, 4); // Use spacer map
+}
+.app-content-container { // Applied in app.component.html
+  padding-top: map.get($spacers, 6); // More top padding
+  padding-bottom: map.get($spacers, 7);
+}
+
+// Button refinements
+.btn {
+  letter-spacing: 0.3px; // Subtle letter spacing
+  text-transform: uppercase; // Often used in high-end designs for primary actions
+  font-size: $font-size-sm * 1.1; // Slightly adjust base button font size
+
+  &:hover {
+    // transform: translateY(-2px); // Already in BS vars, can enhance
+    // box-shadow: $box-shadow; // Already in BS vars
+  }
+  i.bi {
+    vertical-align: -0.125em;
+    font-size: 1.1em; // Ensure icons are well-sized in buttons
+  }
+}
+
+// Table styling refinements
+.table {
+  // th styles come from Bootstrap variables
+  td {
+    // vertical-align comes from Bootstrap variable
+    padding-top: $spacer * 0.9; // Adjust padding for more space
+    padding-bottom: $spacer * 0.9;
+  }
+  &.table-hover tbody tr:hover {
+    background-color: rgba(var(--app-primary-rgb), 0.025); // Use RGB for transparency with CSS vars
+                                                        // Requires $primary-rgb to be defined in BS vars, or set a CSS var for it.
+                                                        // Simpler: background-color: color.adjust(var(--app-primary), $alpha: -0.975); // Requires @use "sass:color"
+                                                        // Safest:
+                                                        // background-color: #f7f9fc; // A very light, fixed color
+  }
+}
+// For the rgba with CSS var, you need to define $primary-rgb in Bootstrap variables if not already there.
+// Or, set a CSS var like: --app-primary-rgb: #{red($primary)}, #{green($primary)}, #{blue($primary)};
+// Then use: background-color: rgba(var(--app-primary-rgb), 0.025);
+
+// Enhanced Loading Indicator
+.app-loading-indicator {
+  text-align: center;
+  padding: map.get($spacers, 7) map.get($spacers, 3);
+
+  .app-spinner {
+    width: 3.5rem; // Larger spinner
+    height: 3.5rem;
+    border-width: 0.35em; // Thicker border
+    border-color: var(--app-primary);
+    border-right-color: transparent;
+    // animation, border-radius, display, margin already set
+  }
+  p {
+    font-size: $font-size-lg;
+    color: var(--app-secondary);
+    font-weight: 500;
+    margin-top: map.get($spacers, 4);
+    letter-spacing: 0.3px;
+  }
+}
+
+// Button Spinner (already good)
+
+// Alert Message Refinements
+.alert {
+  border-left-width: 4px; // Thinner accent border
+  border-radius: $border-radius-base; // Consistent rounding
+  padding: $spacer $spacer * 1.5; // Consistent padding
+  box-shadow: $box-shadow; // More prominent shadow
+  font-weight: 500;
+
+  i.bi {
+    font-size: 1.35em;
+    margin-right: $spacer * 0.75;
+  }
+
+  // Color overrides using SCSS functions for better control if needed, or rely on Bootstrap's $alert-bg-scale etc.
+  // For example:
+  // &.alert-success { border-left-color: var(--app-success); background-color: color.adjust(var(--app-success), $alpha: -0.85); color: color.scale(var(--app-success), $lightness: -30%);}
+}
+
+// Card Refinements
+.card {
+  // border-radius, box-shadow defined by Bootstrap vars.
+  // Can add transition for subtle interactions
+  transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
+  &:hover {
+    // box-shadow: var(--app-box-shadow-lg); // Optional: lift card more on hover
+    // transform: translateY(-3px);
+  }
+}
+.card-header {
+  // padding, border-bottom-color from Bootstrap vars
+  h1,h2,h3,h4,h5,h6 {
+    color: var(--app-headings-color); // Ensure heading color
+  }
+}
+
+// Form Elements Refinements
+.form-label {
+  font-size: $font-size-sm;
+  color: $secondary; // Use secondary color for labels
+  font-weight: 600; // Bolder labels
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: map.get($spacers, 2); // More space below label
+}
+.form-control, .form-select {
+  font-size: $font-size-base;
+  padding: $spacer * 0.7 $spacer; // Adjust padding for a more refined feel
+  // border-radius, border-color, focus styles from Bootstrap vars
+  &:disabled, &[readonly] {
+    background-color: $gray-100; // Ensure disabled state is clear
+    opacity: 0.7;
+  }
+}
+textarea.form-control {
+  min-height: 120px; // Good default for textareas
+}
+// Small helper text under form inputs
+.form-text {
+  font-size: $font-size-sm * 0.95;
+  color: $text-muted;
+}
+
+
+// Separator Line
+hr.separator {
+  margin: map.get($spacers, 5) 0; // More vertical margin
+  border-top-width: $border-width;
+  border-top-color: $border-color;
+  opacity: 0.5; // Make it less prominent
+}

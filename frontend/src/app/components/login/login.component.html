@@ -1,0 +1,31 @@
+<div class="auth-form-wrapper">
+  <div class="auth-form-card card"> <!-- Changed class name -->
+    <div class="card-header">
+      <h2>Login</h2>
+      <p>Access your production dashboard</p> <!-- Optional subtitle -->
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="onLogin()">
+        <div class="mb-3"> <!-- Using Bootstrap's mb-3 directly -->
+          <label for="email" class="form-label">Email:</label>
+          <input type="email" id="email" class="form-control" [(ngModel)]="credentials.email" name="email" required placeholder="Enter your email">
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Password:</label>
+          <input type="password" id="password" class="form-control" [(ngModel)]="credentials.password" name="password" required placeholder="Enter your password">
+        </div>
+        <button type="submit" class="btn btn-primary w-100" [disabled]="isLoading"> <!-- Added w-100 for full width -->
+          <span *ngIf="isLoading" class="button-spinner"></span>
+          <i *ngIf="!isLoading" class="bi bi-box-arrow-in-right me-1"></i>
+          {{ isLoading ? 'Logging in...' : 'Login' }}
+        </button>
+        <div *ngIf="errorMessage" class="alert alert-danger mt-3">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMessage }}
+        </div>
+      </form>
+      <div class="extra-links mt-3"> <!-- Wrapped in new class -->
+          Don't have an account? <a routerLink="/register">Register here</a>
+      </div>
+    </div>
+  </div>
+</div>

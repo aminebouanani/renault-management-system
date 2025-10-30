@@ -1,0 +1,7 @@
+<app-navbar *ngIf="(authService.isAuthenticated$ | async)"></app-navbar>
+
+<div class="main-content-wrapper">
+  <main class="app-content-container">
+    <router-outlet></router-outlet>
+  </main>
+</div>

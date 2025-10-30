@@ -1,0 +1,162 @@
+// src/app/components/navbar/navbar.component.scss
+@use "sass:color"; // <--- ADD THIS IMPORT
+
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  width: 100%;
+}
+
+.navbar {
+  background-color: var(--app-dark-color);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2),
+              inset 0 1px 0 rgba(255,255,255,0.05);
+  padding-top: var(--bs-navbar-padding-y);
+  padding-bottom: var(--bs-navbar-padding-y);
+  border-bottom: 1px solid rgba(var(--app-accent-rgb, 245, 166, 35), 0.2);
+
+  .navbar-brand {
+    font-family: var(--app-font-family-headings);
+    font-weight: 700; // Use Bootstrap var if available: var(--bs-navbar-brand-font-weight)
+    font-size: var(--bs-navbar-brand-font-size);
+    color: var(--app-accent-color) !important;
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 5px rgba(var(--app-accent-rgb, 245, 166, 35), 0.3);
+
+    i.bi {
+      vertical-align: -0.15em;
+      margin-right: 0.4rem;
+    }
+
+    &:hover {
+      color: var(--app-accent-light) !important;
+      text-shadow: 0 0 10px rgba(var(--app-accent-rgb, 245, 166, 35), 0.5);
+    }
+  }
+
+  .nav-link {
+    font-weight: 500;
+    color: var(--app-navbar-dark-text-color); // Use your custom CSS var
+    padding: 0.75rem 1.2rem;
+    border-radius: var(--app-border-radius-sm);
+    transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    text-transform: uppercase;
+    font-size: 0.825rem;
+    letter-spacing: 0.8px;
+    position: relative;
+    overflow: hidden;
+
+    i.bi {
+      font-size: 1.1em;
+      vertical-align: -0.125em;
+      margin-right: 0.5rem;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.15),
+        transparent
+      );
+      transition: left 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+      z-index: 1;
+    }
+
+    &:hover, &:focus {
+      color: var(--app-navbar-dark-hover-text-color); // Use your custom CSS var
+      background-color: rgba(var(--app-accent-rgb, 245, 166, 35), 0.12);
+      text-shadow: 0 0 3px rgba(255,255,255,0.2);
+      box-shadow: inset 0 0 5px rgba(var(--app-accent-rgb, 245, 166, 35), 0.2),
+                  0 0 8px rgba(var(--app-accent-rgb, 245, 166, 35), 0.1);
+
+      &::before {
+        left: 120%;
+      }
+    }
+
+    &.active {
+      color: var(--app-accent-color) !important;
+      font-weight: 700;
+      background-color: rgba(var(--app-accent-rgb, 245, 166, 35), 0.2) !important;
+      box-shadow: inset 0 0 8px rgba(var(--app-accent-rgb, 245, 166, 35), 0.3),
+                  0 0 10px rgba(var(--app-accent-rgb, 245, 166, 35), 0.15);
+      text-shadow: 0 0 5px rgba(var(--app-accent-rgb, 245, 166, 35), 0.3);
+
+      &::before {
+        left: -100%;
+        background: none;
+      }
+    }
+  }
+
+  .navbar-toggler {
+    border: 1px solid rgba(var(--app-accent-rgb, 245, 166, 35), 0.3);
+    border-radius: var(--app-border-radius-sm);
+    transition: background-color 0.2s ease;
+    .navbar-toggler-icon {
+      // Bootstrap's default is fine
+    }
+    &:hover {
+      background-color: rgba(var(--app-accent-rgb, 245, 166, 35), 0.1);
+    }
+    &:focus {
+      box-shadow: 0 0 0 0.25rem rgba(var(--app-accent-rgb, 245, 166, 35), .5);
+    }
+  }
+
+  .dropdown-menu {
+    border-radius: var(--app-border-radius);
+    box-shadow: var(--app-box-shadow-xl);
+    border: 1px solid rgba(var(--app-primary-rgb, 13, 61, 111), 0.5);
+    background-color: var(--app-navbar-dropdown-bg); // Use the new CSS Custom Property
+    padding: var(--app-spacer-2) 0;
+    margin-top: var(--app-spacer-3);
+
+    .dropdown-item {
+      color: var(--app-navbar-dark-text-color); // Use custom CSS var
+      padding: var(--app-spacer-2) var(--app-spacer-4);
+      font-weight: 500;
+      transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.25s ease, text-shadow 0.2s ease;
+      font-size: 0.9rem;
+
+      i.bi {
+        vertical-align: -0.125em;
+        font-size: 1.15em;
+        opacity: 0.9;
+        margin-right: var(--app-spacer-3);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+
+      &:hover, &:focus {
+        background-color: rgba(var(--app-accent-rgb, 245, 166, 35), 0.2);
+        color: var(--app-accent-color);
+        padding-left: calc(#{var(--app-spacer-4)} + 6px);
+        text-shadow: 0 0 4px rgba(var(--app-accent-rgb, 245, 166, 35), 0.3);
+        i.bi {
+          opacity: 1;
+          transform: translateX(2px);
+        }
+      }
+      &:active, &.active {
+        background-color: var(--app-accent-color);
+        color: var(--app-primary-color);
+        text-shadow: none;
+        i.bi { transform: none; }
+      }
+    }
+    .dropdown-divider {
+      border-top-color: rgba(var(--app-primary-rgb, 13, 61, 111), 0.3);
+      margin: var(--app-spacer-3) 0;
+    }
+  }
+}

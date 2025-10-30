@@ -1,0 +1,139 @@
+<div class="profile-container card">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <h2 class="page-title mb-0"><i class="bi bi-person-badge-fill me-2"></i>User Profile</h2>
+    <button *ngIf="user && !isEditing" class="btn btn-accent btn-sm" (click)="toggleEditMode()">
+      <i class="bi bi-pencil-square me-1"></i>Edit Profile
+    </button>
+  </div>
+  <div class="card-body">
+    <div *ngIf="isLoading && !user" class="app-loading-indicator"> <!-- Using global loader style -->
+      <div class="app-spinner"></div>
+      <p>Loading profile...</p>
+    </div>
+
+    <div *ngIf="successMessage && !isEditing" class="alert alert-success">
+      <i class="bi bi-check-circle-fill me-2"></i>{{ successMessage }}
+    </div>
+    <div *ngIf="errorMessage && !isEditing" class="alert alert-danger">
+      <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMessage }}
+    </div>
+
+    <!-- Display Mode -->
+    <div *ngIf="!isEditing && user" class="profile-display-grid">
+      <div class="mb-3 profile-picture-display" *ngIf="user.profile_picture_url">
+          <img [src]="user.profile_picture_url" alt="Profile Picture" (error)="onImageError($event)">
+      </div>
+      <div class="mb-3 profile-picture-display" *ngIf="!user.profile_picture_url">
+          <div class="default-avatar-placeholder">
+              <i class="bi bi-person-fill" style="font-size: 4rem; color: var(--bs-secondary);"></i>
+          </div>
+      </div>
+
+
+      <div class="profile-field"><strong class="form-label">Name:</strong> <span class="form-control-plaintext">{{ user.name }}</span></div>
+      <div class="profile-field"><strong class="form-label">Email:</strong> <span class="form-control-plaintext text-muted">{{ user.email }} (cannot be changed)</span></div>
+      <div class="profile-field"><strong class="form-label">Location:</strong> <span class="form-control-plaintext">{{ user.location || 'Not set' }}</span></div>
+      <div class="profile-field"><strong class="form-label">Phone:</strong> <span class="form-control-plaintext">{{ user.phone_number || 'Not set' }}</span></div>
+      <div class="profile-field"><strong class="form-label">Date of Birth:</strong> <span class="form-control-plaintext">{{ (user.date_of_birth ? (user.date_of_birth | date:'longDate') : 'Not set') }}</span></div>
+      <div class="profile-field"><strong class="form-label">Job Title:</strong> <span class="form-control-plaintext">{{ user.job_title || 'Not set' }}</span></div>
+      <div class="profile-field"><strong class="form-label">Department:</strong> <span class="form-control-plaintext">{{ user.department || 'Not set' }}</span></div>
+      <div class="profile-field"><strong class="form-label">Employee ID:</strong> <span class="form-control-plaintext">{{ user.employee_id || 'Not set' }}</span></div>
+      <div class="profile-field"><strong class="form-label">Preferred Language:</strong> <span class="form-control-plaintext">{{ (user.preferred_language ? (user.preferred_language | titlecase) : 'Not set') }}</span></div>
+      <div class="profile-field full-width"><strong class="form-label">Bio:</strong> <p class="form-control-plaintext bio-text">{{ user.bio || 'Not set' }}</p></div>
+      <div *ngIf="user.created_at" class="profile-field full-width"><strong class="form-label">Member Since:</strong> <span class="form-control-plaintext">{{ user.created_at | date:'MMMM d, yyyy' }}</span></div>
+    </div>
+
+
+    <!-- Editing Mode Form -->
+    <form *ngIf="isEditing && user" (ngSubmit)="onSaveProfile()">
+      <div class="row mb-3">
+        <div class="col-md-4 text-center mx-auto"> <!-- Centered profile picture section -->
+            <label for="profilePictureUrl" class="form-label">Profile Picture URL:</label>
+            <img *ngIf="editableUser.profile_picture_url" [src]="editableUser.profile_picture_url" alt="Profile Preview" class="img-thumbnail mb-2 editable-avatar" (error)="onImageError($event)">
+            <div *ngIf="!editableUser.profile_picture_url" class="default-avatar-placeholder editable-avatar mb-2">
+                <i class="bi bi-person-bounding-box" style="font-size: 3rem; color: var(--bs-secondary);"></i>
+            </div>
+            <input type="url" id="profilePictureUrl" class="form-control form-control-sm" [(ngModel)]="editableUser.profile_picture_url" name="profilePictureUrl" placeholder="https://example.com/avatar.png">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="profileName" class="form-label">Name:</label>
+            <input type="text" id="profileName" class="form-control" [(ngModel)]="editableUser.name" name="profileName" required>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label for="profileEmail" class="form-label">Email:</label>
+            <input type="email" id="profileEmail" class="form-control" [value]="user.email" name="profileEmail" disabled>
+            <small class="form-text text-muted">Email cannot be changed.</small>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="profileLocation" class="form-label">Location:</label>
+            <input type="text" id="profileLocation" class="form-control" [(ngModel)]="editableUser.location" name="profileLocation" placeholder="e.g., New York, USA">
+        </div>
+        <div class="col-md-6 mb-3">
+            <label for="profilePhone" class="form-label">Phone Number:</label>
+            <input type="tel" id="profilePhone" class="form-control" [(ngModel)]="editableUser.phone_number" name="profilePhone" placeholder="e.g., +1-555-1234">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="profileDob" class="form-label">Date of Birth:</label>
+            <input type="date" id="profileDob" class="form-control" [(ngModel)]="editableUser.date_of_birth" name="profileDob">
+        </div>
+         <div class="col-md-6 mb-3">
+            <label for="profileLanguage" class="form-label">Preferred Language:</label>
+            <select id="profileLanguage" class="form-select" [(ngModel)]="editableUser.preferred_language" name="profileLanguage">
+              <option [ngValue]="null">Select language...</option>
+              <option *ngFor="let lang of languageOptions" [value]="lang.code">{{ lang.name }}</option>
+            </select>
+          </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="profileJobTitle" class="form-label">Job Title:</label>
+            <input type="text" id="profileJobTitle" class="form-control" [(ngModel)]="editableUser.job_title" name="profileJobTitle" placeholder="e.g., Software Engineer">
+        </div>
+        <div class="col-md-6 mb-3">
+            <label for="profileDepartment" class="form-label">Department:</label>
+            <input type="text" id="profileDepartment" class="form-control" [(ngModel)]="editableUser.department" name="profileDepartment" placeholder="e.g., Technology">
+          </div>
+      </div>
+       <div class="mb-3">
+          <label for="profileEmployeeId" class="form-label">Employee ID:</label>
+          <input type="text" id="profileEmployeeId" class="form-control" [(ngModel)]="editableUser.employee_id" name="profileEmployeeId" placeholder="If applicable">
+        </div>
+      <div class="mb-3">
+        <label for="profileBio" class="form-label">Bio:</label>
+        <textarea id="profileBio" class="form-control" [(ngModel)]="editableUser.bio" name="profileBio" rows="4" placeholder="Tell us a bit about yourself..."></textarea>
+      </div>
+
+      <div *ngIf="errorMessage && isEditing" class="alert alert-danger mt-3">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>{{ errorMessage }}
+      </div>
+      <div *ngIf="successMessage && isEditing" class="alert alert-success mt-3">
+        <i class="bi bi-check-circle-fill me-2"></i>{{ successMessage }}
+      </div>
+
+      <div class="mt-4 d-flex justify-content-end"> <!-- Aligned buttons to the end -->
+        <button type="button" class="btn btn-secondary me-2" (click)="toggleEditMode()" [disabled]="isSaving">
+            <i class="bi bi-x-lg me-1"></i>Cancel
+        </button>
+        <button type="submit" class="btn btn-primary" [disabled]="isSaving">
+          <span *ngIf="isSaving" class="button-spinner"></span>
+          <i *ngIf="!isSaving" class="bi bi-save-fill me-1"></i>
+          {{ isSaving ? 'Saving...' : 'Save Changes' }}
+        </button>
+      </div>
+    </form>
+
+    <div *ngIf="!isLoading && !user && !errorMessage && !successMessage" class="alert alert-info mt-3"> <!-- Changed to info -->
+      <i class="bi bi-info-circle-fill me-2"></i>Could not load user profile information.
+    </div>
+  </div>
+</div>

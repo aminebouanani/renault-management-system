@@ -1,0 +1,229 @@
+// src/app/components/qr-scanner/qr-scanner.component.scss
+
+.qr-scanner-card {
+  background-color: var(--app-card-bg);
+  margin-top: var(--app-spacer-6); // More space above this card
+  border-radius: var(--app-border-radius-lg);
+  box-shadow: var(--app-box-shadow);
+  overflow: hidden; // Ensure nothing spills out
+
+  .card-header {
+    // Global .card-header styles apply from styles.scss
+    h3 {
+      font-family: var(--app-font-family-headings);
+      font-weight: 700;
+      color: var(--app-primary-color);
+      font-size: 1.45rem; // Consistent with production card headers
+      display: flex; // For icon alignment
+      align-items: center;
+      i.bi {
+        // vertical-align: -0.1em; // No longer needed with flex
+        margin-right: var(--app-spacer-2);
+        opacity: 0.8;
+        font-size: 1.1em; // Control icon size
+      }
+      .vehicle-type-chip {
+        font-family: var(--app-font-family-base);
+        font-size: 0.65em; // Smaller chip
+        padding: 0.35em 0.7em;
+        // background-color: rgba(var(--app-secondary-rgb, ...), 0.1); // Define --app-secondary-rgb
+        background-color: rgba(90, 113, 132, 0.1); // Fallback using $secondary
+        color: var(--app-secondary-color);
+        border-radius: var(--app-border-radius-sm);
+        font-weight: 600;
+        margin-left: var(--app-spacer-3);
+        vertical-align: middle;
+        text-transform: uppercase;
+        letter-spacing: 0.75px;
+      }
+    }
+  }
+
+  .vehicle-info {
+    margin-bottom: var(--app-spacer-5);
+    padding-bottom: var(--app-spacer-4);
+    border-bottom: 1px dashed var(--app-border-color);
+    font-size: 1rem; // Base size for info text
+
+    p {
+      margin-bottom: var(--app-spacer-2);
+      display: flex; // For alignment
+      strong {
+        color: var(--app-secondary-color);
+        min-width: 100px; // Adjust as needed
+        font-weight: 600;
+        margin-right: var(--app-spacer-2);
+      }
+      span:not(.badge) { // Target the value part
+        font-weight: 500;
+        color: var(--app-body-color);
+      }
+    }
+    .status-badge.badge {
+      font-weight: 600;
+      padding: 0.5em 0.9em; // Slightly larger badge
+      font-size: 0.9em;    // Badge text size
+      min-width: 140px;    // Consistent width
+      text-align: left;
+      // color definition within global .alert in styles.scss
+      // &.bg-primary, &.bg-success { color: var(--bs-white) !important; }
+      // &.bg-warning { color: var(--bs-dark) !important; }
+      i.bi {
+        vertical-align: -0.1em;
+        margin-right: var(--app-spacer-1);
+        font-size: 1.05em;
+      }
+    }
+  }
+
+  .progress-bar-container {
+    margin: var(--app-spacer-5) 0;
+    .progress {
+      height: 1.75rem; // Even taller for visual impact
+      font-size: 0.8rem;
+      border-radius: var(--app-border-radius); // More rounded
+      background-color: var(--app-light-color); // Use light color for empty part
+      box-shadow: var(--app-box-shadow-inset);
+    }
+    .progress-bar {
+        font-weight: 700; // Bolder text
+        letter-spacing: 0.5px;
+        color: var(--app-dark-color); // Ensure contrast if bg-accent is light
+        &.bg-accent { // When in progress
+            color: var(--app-primary-color); // Dark text on accent
+        }
+        &.bg-success { // When complete
+            color: var(--bs-white);
+        }
+    }
+  }
+
+  .parts-display {
+    margin-top: var(--app-spacer-5);
+    .parts-display-title {
+        font-family: var(--app-font-family-base);
+        font-weight: 600;
+        color: var(--app-secondary-color);
+        font-size: 1.15rem;
+        margin-bottom: var(--app-spacer-3);
+        text-transform: uppercase;
+        letter-spacing: 0.75px;
+        padding-bottom: var(--app-spacer-2);
+        border-bottom: 1px solid var(--app-border-color);
+    }
+    .part-slot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--app-spacer-3) var(--app-spacer-4);
+      border: var(--bs-border-width) solid transparent; // Use Bootstrap var
+      margin-bottom: var(--app-spacer-2);
+      border-radius: var(--app-border-radius);
+      background-color: var(--app-light-color); // Use main light color
+      border-left-width: 5px;
+      transition: background-color 0.25s ease, border-left-color 0.3s ease, box-shadow 0.25s ease;
+
+      &:hover {
+        background-color: var(--bs-white); // Whiter on hover
+        box-shadow: var(--app-box-shadow-sm);
+      }
+
+      &.filled {
+        border-left-color: var(--app-success-color);
+        // background-color: color.adjust(var(--app-success-color), $alpha: -0.88); // Using SASS color module
+        background-color: rgba(25, 135, 84, 0.07); // Fallback
+        .part-icon i.bi { color: var(--app-success-color); }
+        .part-detail { font-weight: 500; color: var(--app-dark-color); font-style: normal; }
+      }
+      &.next-to-scan {
+        border-left-color: var(--app-accent-color);
+        // background-color: color.adjust(var(--app-accent-color), $alpha: -0.85);
+        background-color: rgba(245, 166, 35, 0.08); // Fallback
+        box-shadow: 0 0 15px rgba(var(--app-accent-rgb, 245, 166, 35), 0.3);
+        .part-icon i.bi { color: var(--app-accent-color); }
+      }
+
+      .part-info {
+        display: flex;
+        align-items: center;
+        font-weight: 500;
+        color: var(--app-dark-color);
+      }
+      .part-icon {
+        margin-right: var(--app-spacer-3);
+        font-size: 1.6em; // Larger icons
+        min-width: 35px;
+        text-align: center;
+        transition: transform 0.2s ease;
+        i.bi {
+            color: var(--app-secondary-color);
+            opacity: 0.6;
+        }
+      }
+      &:hover .part-icon {
+          transform: scale(1.1); // Subtle icon grow on slot hover
+      }
+      .part-detail {
+        font-size: 0.9em;
+        color: var(--app-secondary-color);
+        margin-left: var(--app-spacer-3);
+        font-style: italic;
+      }
+      .delete-part-btn {
+        padding: 0.3rem 0.6rem;
+        font-size: 0.9rem;
+        line-height: 1;
+        // Uses global .btn styles for hover
+        i.bi {
+            font-size: 1.1em;
+        }
+      }
+      .part-detail.displayed-snp-value { // Targeting the span with the SNP value
+        font-size: 0.9em;
+        color: var(--app-secondary-color);
+        margin-left: var(--app-spacer-3); // Use your spacer variable
+        font-style: italic;
+
+        // CSS for truncation with ellipsis
+        display: inline-block; // Or block if it's on its own line and you want to control width fully
+        max-width: 180px;      // <<< ADJUST THIS MAX-WIDTH AS NEEDED for your layout
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        vertical-align: middle; // Adjust as needed for alignment with "Part X" text
+      }
+    }
+  }
+
+  // .message-area uses global .alert styles
+
+  .actions {
+    margin-top: var(--app-spacer-5);
+    text-align: center;
+    .btn-danger {
+      padding: var(--app-spacer-3) var(--app-spacer-5); // Larger interrupt button
+      font-weight: var(--app-btn-font-weight); // <<<<< CORRECTED
+      font-size: 1.05rem; // Match login button
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  }
+}
+
+.no-vehicle-placeholder {
+  text-align: center;
+  padding: var(--app-spacer-7) var(--app-spacer-4);
+  color: var(--app-secondary-color);
+  background-color: var(--app-card-bg);
+  border-radius: var(--app-border-radius-lg);
+  box-shadow: var(--app-box-shadow);
+  font-size: 1.2rem; // Larger text
+  font-weight: 500;
+  i.bi {
+    display: block;
+    font-size: 3.5rem !important; // Large icon
+    margin-bottom: var(--app-spacer-4);
+    opacity: 0.4; // More subtle
+    color: var(--app-secondary-color);
+  }
+}

@@ -1,0 +1,137 @@
+// src/app/components/profile/profile.component.scss
+
+.profile-container {
+  // .page-title used on <h2> in HTML for "User Profile"
+  // .card global styles apply
+
+  .card-header {
+    .btn-accent { // Edit Profile button styling
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      i.bi {
+        vertical-align: -0.05em; // Adjust icon
+      }
+    }
+  }
+
+  .profile-picture-display { // For view mode
+    text-align: center;
+    margin-bottom: var(--app-spacer-6); // More space below picture
+
+    img {
+      width: 180px;  // Larger profile picture
+      height: 180px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 7px solid var(--bs-white); // Thicker white border for pop
+      box-shadow: var(--app-box-shadow-xl); // Prominent shadow
+    }
+  }
+  .default-avatar-placeholder { // For both view and edit if no pic URL
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    // background-color: color.adjust(var(--app-body-bg), $lightness: -3%);
+    background-color: rgba(234, 239, 245, 0.9); // Fallback color, assuming --app-body-bg is #EAEFF5
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed var(--app-border-color);
+    margin-left: auto;
+    margin-right: auto;
+    i.bi {
+      font-size: 6rem !important; // Very Large placeholder icon
+      color: var(--app-secondary-color) !important;
+      opacity: 0.35; // More subtle
+    }
+  }
+
+  .profile-display-grid { // For view mode items
+    // Uses classes from previous example (profile-field, form-label, etc.)
+    .profile-field {
+      margin-bottom: var(--app-spacer-4); // More space between fields
+      strong.form-label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 700; // Bolder label
+        color: var(--app-secondary-color);
+        text-transform: uppercase;
+        letter-spacing: 0.075em;
+        margin-bottom: var(--app-spacer-2);
+      }
+      .form-control-plaintext, p.form-control-plaintext {
+        font-size: 1.1rem; // Larger display text
+        color: var(--app-body-color);
+        padding: 0.25rem 0;
+        margin-bottom: 0;
+        line-height: 1.6;
+      }
+      .bio-text {
+        white-space: pre-wrap;
+        // background-color: rgba(var(--app-primary-rgb, ...), 0.025); // Define --app-primary-rgb
+        background-color: rgba(10, 37, 64, 0.03); // Fallback for $primary
+        padding: var(--app-spacer-4);
+        border-radius: var(--app-border-radius-sm);
+        min-height: 90px;
+        border-left: 4px solid var(--app-accent-color);
+        font-size: 1rem; // Slightly smaller than other fields for balance
+        line-height: 1.75;
+        color: var(--app-secondary-color); // Bio text can be secondary
+      }
+    }
+  }
+
+  // Styles for the editing form
+  form {
+    .editable-avatar-section { // Wrapper for avatar elements in edit mode
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: var(--app-spacer-5);
+        padding-bottom: var(--app-spacer-4);
+        border-bottom: 1px dashed var(--app-border-color);
+
+        label.form-label { // Label for "Profile Picture URL"
+            font-weight: 600;
+            margin-bottom: var(--app-spacer-3);
+        }
+
+        img.editable-avatar, .default-avatar-placeholder.editable-avatar {
+            width: 120px; // Size for edit mode preview
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--app-light-color);
+            box-shadow: var(--app-box-shadow); // Slightly more shadow
+            margin-bottom: var(--app-spacer-3);
+        }
+        .default-avatar-placeholder.editable-avatar i.bi {
+            font-size: 4rem !important; // Adjust icon size for this context
+        }
+        .form-control-sm { // For the URL input
+            text-align: center;
+            max-width: 300px; // Don't let URL input be too wide
+            margin: 0 auto;
+        }
+    }
+
+    .form-label {
+      // Global style from styles.scss will apply well here
+    }
+    textarea.form-control {
+        min-height: 130px; // Taller textarea for bio
+    }
+    // .form-text.text-muted uses global styles
+
+    .d-flex.justify-content-end { // For save/cancel buttons
+        padding-top: var(--app-spacer-4);
+        border-top: 1px solid var(--app-border-color);
+        margin-top: var(--app-spacer-5);
+        .btn { // Ensure buttons here get spacing
+            margin-left: var(--app-spacer-2);
+        }
+        .btn-primary { text-transform: uppercase; letter-spacing: 0.5px;}
+        .btn-secondary { text-transform: uppercase; letter-spacing: 0.5px;}
+    }
+  }
+}
